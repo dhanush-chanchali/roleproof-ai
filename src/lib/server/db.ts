@@ -6,6 +6,7 @@ import "server-only";
  * Fine for a single-node prototype (`next dev` / `next start`). Swap for Postgres in production: see docs/ARCHITECTURE.md.
  */
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 export type Role = "candidate" | "recruiter" | "admin";
@@ -66,7 +67,7 @@ export type DbShape = {
 };
 
 const EMPTY: DbShape = { version: 1, users: [], refresh: [], emailTokens: [], shares: [], agentRuns: [], outbox: [] };
-const DIR = path.join(process.cwd(), ".data");
+const DIR = process.env.VERCEL ? path.join(os.tmpdir(), "roleproof-data") : path.join(process.cwd(), ".data");
 const FILE = path.join(DIR, "roleproof-db.json");
 
 type G = { __rpDbLock?: Promise<unknown> };
