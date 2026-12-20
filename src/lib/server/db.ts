@@ -67,7 +67,8 @@ export type DbShape = {
 };
 
 const EMPTY: DbShape = { version: 1, users: [], refresh: [], emailTokens: [], shares: [], agentRuns: [], outbox: [] };
-const DIR = process.env.VERCEL ? path.join(os.tmpdir(), "roleproof-data") : path.join(process.cwd(), ".data");
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DIR = IS_SERVERLESS ? path.join(os.tmpdir(), "roleproof-data") : path.join(process.cwd(), ".data");
 const FILE = path.join(DIR, "roleproof-db.json");
 
 type G = { __rpDbLock?: Promise<unknown> };
