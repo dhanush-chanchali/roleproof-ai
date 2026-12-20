@@ -1,0 +1,12 @@
+import { readFileSync } from "node:fs";
+import { PDFParse } from "pdf-parse";
+import { parseResumeOffline } from "../src/lib/fallback/resume.ts";
+const p = new PDFParse({ data: readFileSync(process.argv[2]) });
+const text = (await p.getText({ pageJoiner: "" })).text.replace(/[ ]*\t+[ ]*/g, " | ");
+await p.destroy();
+const r = parseResumeOffline(text);
+console.log("name:", r.name, "| headline:", r.headline, "| email:", r.email);
+console.log("sections:", r.sections.map((s) => `${s.title}(${s.lines.length})`).join(", "));
+console.log("projects:", r.projects.map((x) => `${x.name} [${x.tech}] ${x.bullets.length}b`).join("; "));
+console.log("experience:", r.experience.map((x) => `${x.title} @ ${x.org} (${x.period}) ${x.bullets.length}b`).join("; "));
+console.log("skills:", r.skills.length, "hidden:", r.hiddenSkills.length);
