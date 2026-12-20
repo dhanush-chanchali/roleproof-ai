@@ -109,3 +109,8 @@ npx tsx scripts/answers-check.ts    # every sample answer scores 4+ offline
 npx tsx scripts/demo-numbers.ts     # readiness numbers used in the demo script
 npm run build                       # stop `npm run dev` first; both write to .next
 ```
+Deployed URL
+Vercel: https://skillproof-weld.vercel.app/
+Netlify: https://roleproof-ai.netlify.app/
+
+
